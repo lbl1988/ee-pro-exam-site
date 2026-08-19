@@ -269,6 +269,8 @@
     <button onclick="go('papers')" class="ee-nav-tab" data-tab="papers"><i class="fas fa-file-alt"></i> 历年真题</button>
     <button onclick="go('manuals')" class="ee-nav-tab" data-tab="manuals"><i class="fas fa-book-open"></i> 考试手册</button>
     <button onclick="go('notes')" class="ee-nav-tab" data-tab="notes"><i class="fas fa-pencil-alt"></i> 学习笔记</button>
+    <button onclick="go('guide')" class="ee-nav-tab" data-tab="guide"><i class="fas fa-clipboard-list"></i> 报考指南</button>
+    <button onclick="go('plan')" class="ee-nav-tab" data-tab="plan"><i class="fas fa-calendar-check"></i> 备考规划</button>
     <button onclick="go('share')" class="ee-nav-tab" data-tab="share"><i class="fas fa-users"></i> 考友分享</button>
   </nav>
 </header>
@@ -862,6 +864,7 @@ const manualsData = [
 ];
 
 const standardManuals = [
+  // ===== 供配电专业核心规范 =====
   { name: 'GB 50052-2009', title: '供配电系统设计规范', category: '供配电' },
   { name: 'GB 50053-2013', title: '20kV及以下变电所设计规范', category: '供配电' },
   { name: 'GB 50054-2011', title: '低压配电设计规范', category: '供配电' },
@@ -869,13 +872,31 @@ const standardManuals = [
   { name: 'GB 50057-2010', title: '建筑物防雷设计规范', category: '供配电' },
   { name: 'GB 50058-2014', title: '爆炸和火灾危险环境电力装置设计规范', category: '供配电' },
   { name: 'GB 50034-2013', title: '建筑照明设计标准', category: '供配电' },
+  { name: 'GB 50016-2014(2018版)', title: '建筑设计防火规范', category: '供配电' },
+  { name: 'GB 51348-2019', title: '民用建筑电气设计标准', category: '供配电' },
+  { name: 'GB 51309-2018', title: '消防应急照明和疏散指示系统技术标准', category: '供配电' },
+  { name: 'JGJ 16-2008', title: '民用建筑电气设计规范', category: '供配电' },
+  { name: 'GB/T 13870.1-2022', title: '电流对人和家畜的效应 第1部分', category: '供配电' },
+  // ===== 发输变电专业核心规范 =====
   { name: 'GB 50217-2018', title: '电力工程电缆设计标准', category: '供配电/发输变电' },
+  { name: 'GB/T 50064-2014', title: '交流电气装置的接地设计规范', category: '供配电/发输变电' },
   { name: 'GB/T 11022-2020', title: '高压开关设备共用技术要求', category: '发输变电' },
   { name: 'GB/T 14285-2006', title: '继电保护和安全自动装置技术规程', category: '发输变电' },
   { name: 'GB 50060-2011', title: '66kV及以下架空电力线路设计规范', category: '发输变电' },
-  { name: 'GB/T 50064-2014', title: '交流电气装置的接地设计规范', category: '供配电/发输变电' },
   { name: 'NB/T 35008-2023', title: '水力发电厂照明设计规范', category: '发输变电' },
   { name: 'DL/T 5222-2021', title: '导体和电器选择设计规程', category: '发输变电' },
+  { name: 'DL/T 5044-2012', title: '电力工程直流电源系统设计技术规程', category: '发输变电' },
+  { name: 'DL/T 5102-2013', title: '220kV~750kV变电站设计技术规程', category: '发输变电' },
+  { name: 'DL/T 620-1997', title: '交流电气装置的过电压保护和绝缘配合', category: '发输变电' },
+  { name: 'GB 50049-2011', title: '小型火力发电厂设计规范', category: '发输变电' },
+  { name: 'GB 50229-2019', title: '火力发电厂与变电站设计防火标准', category: '发输变电' },
+  { name: 'GB 50545-2010', title: '110kV~750kV架空输电线路设计规范', category: '发输变电' },
+  { name: 'DL/T 5053-2012', title: '火力发电厂职业安全卫生设计规程', category: '发输变电' },
+  { name: 'DL/T 5222-2021', title: '3~110kV高压配电装置设计规程', category: '发输变电' },
+  // ===== 两专业公共基础 =====
+  { name: '工程建设标准强制性条文', title: '电力工程部分/房屋建筑部分', category: '供配电/发输变电' },
+  { name: 'GB/T 50065-2011', title: '交流电气装置的接地设计规范', category: '供配电/发输变电' },
+  { name: '注册电气工程师执业资格考试', title: '专业考试复习指导书（配四/发输变电）', category: '供配电/发输变电' },
 ];
 
 // ============ 历年真题课件（2011-2025）——视频均为独立BV号，上/下午/不同年份各不相同 ============
@@ -992,6 +1013,8 @@ function go(view){
   else if(view==='papers') renderPastPapers();
   else if(view==='manuals') renderManuals();
   else if(view==='notes') renderNotes();
+  else if(view==='guide') renderGuide();
+  else if(view==='plan') renderPlan();
   else if(view==='share') renderShare();
 }
 function onSearch(v){searchKw=v.trim().toLowerCase(); go(currentView);}
@@ -1013,50 +1036,63 @@ function renderHome(){
           <button onclick="go('manuals')" class="ee-hero-btn"><i class="fas fa-book-open"></i> 考试手册</button>
         </div>
       </section>
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
         <div class="ee-stat"><div class="ee-stat-num">${gongpeiChapters.length}</div><div class="ee-stat-label">供配电章节</div></div>
         <div class="ee-stat"><div class="ee-stat-num">${fasongChapters.length}</div><div class="ee-stat-label">发输变电章节</div></div>
         <div class="ee-stat"><div class="ee-stat-num">${liveCourses.length}</div><div class="ee-stat-label">直播课程</div></div>
         <div class="ee-stat"><div class="ee-stat-num">${pastPapersData.length}</div><div class="ee-stat-label">真题年份</div></div>
+        <div class="ee-stat"><div class="ee-stat-num">${standardManuals.length}</div><div class="ee-stat-label">核心规范</div></div>
         <div class="ee-stat"><div class="ee-stat-num">${doneCount}</div><div class="ee-stat-label">已学完</div></div>
       </div>
       <h2 class="ee-section-title"><i class="fas fa-th-large"></i> 学习板块</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div onclick="go('chapters')" class="ee-section-card" style="border-top-color:#2e86c1;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#2e86c1,#1a5276);"><i class="fas fa-book"></i></div>
           <h3>章节知识</h3>
-          <div class="ee-card-sub">供配电15章 / 发输变电17章 · 每章含详细讲解</div>
-          <p>按考试大纲整理，每章含核心概念、关键公式、规范依据、考试重点</p>
+          <div class="ee-card-sub">供配电15章 / 发输变电17章</div>
+          <p>按考试大纲整理，每章含核心概念、关键公式、规范依据、考试重点提示</p>
         </div>
         <div onclick="go('live')" class="ee-section-card" style="border-top-color:#6c5ce7;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#6c5ce7,#1a5276);"><i class="fas fa-video"></i></div>
           <h3>2025直播课程</h3>
-          <div class="ee-card-sub">基础班/精讲班/冲刺班 · B站直接播放</div>
-          <p>张工教育、珞研、仟帆、纳米教育等权威机构课程，嵌入B站播放器直接观看</p>
+          <div class="ee-card-sub">基础/精讲/冲刺 三级分层</div>
+          <p>张工教育、珞研、仟帆、纳米教育、工控圈等权威机构课程，B站嵌入直接播放</p>
         </div>
         <div onclick="go('papers')" class="ee-section-card" style="border-top-color:#f39c12;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#f39c12,#e67e22);"><i class="fas fa-file-alt"></i></div>
           <h3>历年真题</h3>
-          <div class="ee-card-sub">2011-2024年 · 视频讲解+PDF下载</div>
-          <p>冯胤清、Wasy电堂、张工教育、清风注电等真题讲解，覆盖供配电/发输变电双专业</p>
+          <div class="ee-card-sub">2011-2025年 · 视频+PDF</div>
+          <p>冯胤清、Wasy电堂、BTL等真题讲解，覆盖供配电/发输变电双专业上下午卷</p>
         </div>
         <div onclick="go('manuals')" class="ee-section-card" style="border-top-color:#27ae60;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#27ae60,#1e8449);"><i class="fas fa-book-open"></i></div>
           <h3>考试手册</h3>
-          <div class="ee-card-sub">权威机构 + 核心规范</div>
-          <p>各大培训机构资料 + 16本核心规范标准汇编</p>
+          <div class="ee-card-sub">培训机构 + 核心规范汇编</div>
+          <p>七大权威培训机构导航 + 30+本核心规范标准清单，快速定位考试依据</p>
+        </div>
+        <div onclick="go('guide')" class="ee-section-card" style="border-top-color:#2980b9;">
+          <div class="ee-card-icon" style="background:linear-gradient(135deg,#2980b9,#1f618d);"><i class="fas fa-clipboard-list"></i></div>
+          <h3>报考指南</h3>
+          <div class="ee-card-sub">报名条件 · 考试流程</div>
+          <p>基础+专业考试报考条件、工作年限计算、考试科目分值、报名入口与时间节点</p>
+        </div>
+        <div onclick="go('plan')" class="ee-section-card" style="border-top-color:#d35400;">
+          <div class="ee-card-icon" style="background:linear-gradient(135deg,#d35400,#a04000);"><i class="fas fa-calendar-check"></i></div>
+          <h3>备考规划</h3>
+          <div class="ee-card-sub">6个月分阶段通关方案</div>
+          <p>基础夯实→专项突破→冲刺模考三阶段规划，在职考生每日2小时高效学习节奏</p>
         </div>
         <div onclick="go('notes')" class="ee-section-card" style="border-top-color:#e74c3c;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#e74c3c,#c0392b);"><i class="fas fa-pencil-alt"></i></div>
-          <h3>我的笔记</h3>
-          <div class="ee-card-sub">本地存储 · 随学随记</div>
-          <p>边看边记，自动保存到本地浏览器</p>
+          <h3>学习笔记</h3>
+          <div class="ee-card-sub">本地存储 · 自动保存</div>
+          <p>章节/课程/真题均可边学边记，支持全文搜索，一键跳转对应学习位置</p>
         </div>
         <div onclick="go('share')" class="ee-section-card" style="border-top-color:#8e44ad;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#8e44ad,#6c3483);"><i class="fas fa-users"></i></div>
           <h3>考友分享</h3>
-          <div class="ee-card-sub">精选经验 · 备考心得</div>
-          <p>考友通关经验分享，发布你的备考心得，互相学习</p>
+          <div class="ee-card-sub">通关经验 · 备考心得</div>
+          <p>精选4篇学霸通关经验，支持登录后发布个人分享，互相学习共同进步</p>
         </div>
       </div>
     </div>`;
@@ -1674,6 +1710,195 @@ function setStatus(key,status){
   if(currentView==='chapters') renderChapterDetail();
   else if(currentView==='live'){if(currentLiveId) openLiveDetail(currentLiveId); else renderLive();}
   else if(currentView==='papers'){if(currentPaperId) openPaperDetail(currentPaperId); else renderPastPapers();}
+}
+
+// ============ 报考指南 ============
+function renderGuide(){
+  const app=document.getElementById('app');
+  app.innerHTML=`
+    <div class="fade-in space-y-5">
+      <section class="ee-hero" style="background:linear-gradient(135deg,#2980b9,#3498db);">
+        <span class="ee-hero-badge"><i class="fas fa-clipboard-list"></i> 2025报考季</span>
+        <h1>注册电气工程师 · 报考指南</h1>
+        <p>考试介绍 · 报名条件 · 工作年限 · 科目分值 · 时间节点</p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 考试介绍 -->
+        <div class="ee-panel ee-border-indigo">
+          <h3 class="ee-panel-title"><i class="fas fa-info-circle"></i> 一、考试介绍</h3>
+          <div class="content-box">
+            <p>注册电气工程师是从事电气专业工程设计及相关业务的专业技术人员必备的<b>执业资格证书</b>，是电气行业公认的<b>高含金量、高回报</b>硬核证书。</p>
+            <h4>考试分为两个阶段（固定规则：先基础后专业）</h4>
+            <ul>
+              <li><b>基础考试</b>：闭卷选择题，公共基础+专业基础，一天考完，成绩<b>长期有效</b></li>
+              <li><b>专业考试</b>：开卷考试（可带规范手册），分专业知识+专业案例，两天考完</li>
+            </ul>
+            <h4>两个专业方向（自主选择）</h4>
+            <ul>
+              <li><b>供配电</b>：应用场景广，资料充足，适配建筑、工业、民用配电等岗位</li>
+              <li><b>发输变电</b>：偏向电力系统，适配电厂、电网、输电设计相关岗位</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 报名条件 -->
+        <div class="ee-panel ee-border-orange">
+          <h3 class="ee-panel-title"><i class="fas fa-user-check"></i> 二、报名条件</h3>
+          <div class="content-box">
+            <h4>基础考试（门槛较低）</h4>
+            <ul>
+              <li>本专业（电气工程等）本科及以上：<b>直接报考</b></li>
+              <li>本专业/相近专业大专 + 1年电气工作经验</li>
+              <li>其他工科专业本科 + 1年电气工作经验</li>
+            </ul>
+            <h4>专业考试（需先通过基础 + 工作年限）</h4>
+            <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
+              <tr style="background:#f1f5f9"><th>学历</th><th>本专业</th><th>相近专业</th></tr>
+              <tr><td>本科及以上</td><td>累计工作 <b>满4年</b></td><td>累计工作 <b>满6年</b></td></tr>
+              <tr style="background:#f8fafc"><td>大专</td><td>累计工作 <b>满6年</b></td><td>累计工作 <b>满8年</b></td></tr>
+            </table>
+            <div class="tip">工作年限计算截止到报考当年12月31日。</div>
+          </div>
+        </div>
+
+        <!-- 考试科目与分值 -->
+        <div class="ee-panel ee-border-green">
+          <h3 class="ee-panel-title"><i class="fas fa-chart-bar"></i> 三、考试科目与分值</h3>
+          <div class="content-box">
+            <h4>基础考试（一天 · 闭卷）</h4>
+            <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
+              <tr style="background:#f1f5f9"><th>时段</th><th>科目</th><th>题型</th><th>分值/题量</th></tr>
+              <tr><td>上午 8:00-12:00</td><td>公共基础</td><td>单选</td><td>120题/120分</td></tr>
+              <tr style="background:#f8fafc"><td>下午 14:00-18:00</td><td>专业基础</td><td>单选</td><td>60题/120分</td></tr>
+              <tr><td colspan="2">合计</td><td>-</td><td>240分，合格线约132分</td></tr>
+            </table>
+            <h4>专业考试（两天 · 开卷）</h4>
+            <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
+              <tr style="background:#f1f5f9"><th>日期</th><th>时段</th><th>科目</th><th>分值/说明</th></tr>
+              <tr><td rowspan="2">第一天</td><td>上午</td><td>专业知识（上）</td><td>100分（单选40+多选30）</td></tr>
+              <tr style="background:#f8fafc"><td>下午</td><td>专业知识（下）</td><td>100分，合格线约120分/200分</td></tr>
+              <tr><td rowspan="2">第二天</td><td>上午</td><td>专业案例（上）</td><td>50题选25/100分</td></tr>
+              <tr style="background:#f8fafc"><td>下午</td><td>专业案例（下）</td><td>50题选25/100分，合格线约120分/200分</td></tr>
+            </table>
+            <div class="tip">专业考试知识和案例均需分别达标才算通过。</div>
+          </div>
+        </div>
+
+        <!-- 重要时间节点与入口 -->
+        <div class="ee-panel ee-border-red">
+          <h3 class="ee-panel-title"><i class="fas fa-calendar-alt"></i> 四、重要时间节点</h3>
+          <div class="content-box">
+            <ul>
+              <li><b>报名时间</b>：预计 2025年8月~9月（各省略有差异）</li>
+              <li><b>考试时间</b>：预计 2025年10月中旬（基础+专业同期）</li>
+              <li><b>成绩查询</b>：考后约2-3个月（12月~次年1月）</li>
+              <li><b>证书领取</b>：次年3月~6月陆续发放</li>
+            </ul>
+            <h4>官方入口</h4>
+            <div class="space-y-2 mt-2">
+              <a href="http://www.cpta.com.cn" target="_blank" rel="noopener" class="ee-btn ee-btn-primary" style="display:inline-flex;"><i class="fas fa-globe"></i> 中国人事考试网（报名/成绩）</a>
+              <a href="https://www.mohurd.gov.cn" target="_blank" rel="noopener" class="ee-btn ee-btn-outline" style="display:inline-flex;"><i class="fas fa-landmark"></i> 住建部执业资格中心（政策）</a>
+            </div>
+            <div class="mt-3 ee-tip-box">
+              <i class="fas fa-exclamation-triangle"></i> 以上时间为参考预估，具体以官方通知为准。建议收藏本页面，报名季实时更新。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ============ 备考规划 ============
+function renderPlan(){
+  const app=document.getElementById('app');
+  const phases=[
+    {name:'第一阶段 · 基础夯实期',duration:'第1~2个月',icon:'fa-seedling',color:'#27ae60',
+      goals:['梳理供配电/发输变电考试大纲，建立完整知识框架','通读核心章节教材，理解基本概念、公式定理、规范原理','每学完一章，立刻做对应章节基础题巩固','不用钻难题、偏题，重点扫清知识盲区'],
+      focus:['电路分析基础（基尔霍夫、戴维南）','电机学等效电路','电力系统潮流/短路计算','各章节安全/接地/防雷核心条文'],
+      daily:'每天2小时：1.5小时看课程/教材 + 30分钟章节练习'},
+    {name:'第二阶段 · 专项突破期',duration:'第3~5个月',icon:'fa-rocket',color:'#2980b9',
+      goals:['重点攻克高频考点和案例计算题','吃透近10年真题，摸清出题套路','整理错题本，反复复盘薄弱板块','规范条文速记+熟练翻找定位'],
+      focus:['负荷计算+短路电流+无功补偿（供配电高频计算题）','主接线+导体选择+过电压+接地（发输变电高频）','继电保护整定计算、照明利用系数法、经济电流密度','规范条文标注标签+索引整理'],
+      daily:'每天2~3小时：1小时专题课程 + 1.5小时真题/专项刷题 + 30分钟错题复盘'},
+    {name:'第三阶段 · 冲刺模考期',duration:'最后1个月',icon:'fa-flag-checkered',color:'#e74c3c',
+      goals:['全真模拟考试环境，适应考场节奏','查漏补缺，回归基础和错题','管理做题时间，提升答题速度','调整心态和作息，保持最佳状态'],
+      focus:['每周至少2套完整真题模考（严格限时）','上午知识题：控制1.5分钟/题，留出检查时间','下午案例题：先选擅长章节，每题约15-20分钟','规范翻找速度训练，高频规范做到30秒内定位'],
+      daily:'每天3小时：上午/下午各一套模考或部分模考 + 错题复盘 + 薄弱章节回顾'},
+  ];
+  app.innerHTML=`
+    <div class="fade-in space-y-5">
+      <section class="ee-hero" style="background:linear-gradient(135deg,#d35400,#e67e22);">
+        <span class="ee-hero-badge"><i class="fas fa-calendar-check"></i> 6个月通关方案</span>
+        <h1>注册电气工程师 · 备考规划</h1>
+        <p>在职考生专属 · 每日2小时 · 三阶段稳步推进 · 拒绝盲目熬夜</p>
+        <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+          <div class="ee-hero-stat"><div class="num">6</div><div class="lbl">个月总周期</div></div>
+          <div class="ee-hero-stat"><div class="num">2h</div><div class="lbl">日均学习</div></div>
+          <div class="ee-hero-stat"><div class="num">3</div><div class="lbl">阶段划分</div></div>
+        </div>
+      </section>
+
+      <!-- 常见误区提醒 -->
+      <div class="ee-subject-card ee-border-red">
+        <h3 class="ee-panel-title"><i class="fas fa-exclamation-triangle"></i> ⚠️ 六大备考误区（一定要避开）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>盲目啃厚教材</b>：从头到尾通读，抓不住高频考点，耗时数月效率极低</div>
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>刷题乱不总结</b>：刷了几千道老题旧题，错题不复盘，同类题反复错</div>
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>缺乏全真模拟</b>：平时正确率高，考场时间失控，会做的题没时间答</div>
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>碎片时间浪费</b>：通勤午休时间白白浪费，仅靠晚上熬夜突击</div>
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>规范不熟翻找慢</b>：开卷考试却找不到对应条文，每题耗时翻倍</div>
+          <div class="p-3 rounded-lg" style="background:#fdf2f0;">❌ <b>忽视案例计算</b>：只刷知识选择题，案例题缺乏手写步骤训练</div>
+        </div>
+      </div>
+
+      <!-- 三阶段规划 -->
+      ${phases.map((p,idx)=>`
+        <div class="ee-panel" style="border-left-color:${p.color};">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <h3 class="ee-panel-title" style="margin-bottom:0;"><i class="fas ${p.icon}" style="color:${p.color};"></i> ${p.name} <span class="text-xs font-normal px-2 py-0.5 rounded text-white ml-2" style="background:${p.color};">${p.duration}</span></h3>
+            <span class="text-xs px-2 py-1 rounded" style="background:#eaf2f8;color:#1a5276;">第 ${idx+1} 阶段</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <div class="font-bold mb-2" style="color:${p.color};"><i class="fas fa-bullseye"></i> 阶段目标</div>
+              <ul class="space-y-1">${p.goals.map(g=>`<li class="flex items-start gap-2"><span style="color:${p.color};margin-top:2px;">•</span><span style="color:var(--ee-text-gray);">${g}</span></li>`).join('')}</ul>
+            </div>
+            <div>
+              <div class="font-bold mb-2" style="color:${p.color};"><i class="fas fa-crosshairs"></i> 重点突破</div>
+              <ul class="space-y-1">${p.focus.map(f=>`<li class="flex items-start gap-2"><span style="color:${p.color};margin-top:2px;">✓</span><span style="color:var(--ee-text-gray);">${f}</span></li>`).join('')}</ul>
+            </div>
+            <div>
+              <div class="font-bold mb-2" style="color:${p.color};"><i class="fas fa-clock"></i> 每日节奏</div>
+              <div class="p-3 rounded-lg" style="background:#fdf9e7;color:#7e5109;line-height:1.6;">${p.daily}</div>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+
+      <!-- 高效备考工具推荐 -->
+      <div class="ee-panel ee-border-orange">
+        <h3 class="ee-panel-title"><i class="fas fa-toolbox"></i> 🛠️ 高效备考工具推荐</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <div class="p-3 rounded-lg border" style="border-color:#fdebd0;">
+            <div class="font-bold mb-1" style="color:#d35400;"><i class="fas fa-book"></i> 必备参考资料</div>
+            <div class="text-xs" style="color:var(--ee-text-gray);">复习指导书（配四/发输变电）、历年真题集、规范汇编、培训机构精讲班视频</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color:#eaf2f8;">
+            <div class="font-bold mb-1" style="color:#2980b9;"><i class="fas fa-calculator"></i> 计算器推荐</div>
+            <div class="text-xs" style="color:var(--ee-text-gray);">卡西欧fx-991CN X（支持复数/矩阵/方程，考试必备，熟悉操作节省大量时间）</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color:#d4efdf;">
+            <div class="font-bold mb-1" style="color:#27ae60;"><i class="fas fa-tags"></i> 规范标签文具</div>
+            <div class="text-xs" style="color:var(--ee-text-gray);">彩色便利贴、标签索引贴、荧光笔、订书机（规范贴标签+索引，翻找提速3倍）</div>
+          </div>
+          <div class="p-3 rounded-lg border" style="border-color:#f5d7d3;">
+            <div class="font-bold mb-1" style="color:#e74c3c;"><i class="fas fa-stopwatch"></i> 模拟考试工具</div>
+            <div class="text-xs" style="color:var(--ee-text-gray);">计时器、答题卡打印版、A4答题纸、黑色签字笔（训练手写步骤的肌肉记忆）</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
 }
 
 // ============ 考友分享 ============
