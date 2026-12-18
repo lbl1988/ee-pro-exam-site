@@ -1,41 +1,17 @@
-# 注册电气工程师专业考试学习平台
+# 静态部署
 
-## 功能特性
+网站由仓库根目录的 `index.html` 和 `auth.js` 构成，无需构建、Node.js、数据库或应用服务器。Tailwind CSS、Font Awesome、B 站视频和外部资料需要网络连接。
 
-- 📚 **章节知识管理**：供配电15章 + 发输变电17章，按考试大纲整理所有核心考点
-- 🎬 **2025直播课程**：15门课程（基础班/精讲班/冲刺班三级），B站直接嵌入播放
-- 📖 **考试手册**：7家权威培训机构 + 16本核心规范标准
-- 📝 **学习笔记**：本地自动保存，章节/课程关联
-- 📊 **学习进度**：计划学习/学习中/已学完三状态跟踪
+## Render
 
-## 技术架构
+创建 Static Site，连接本仓库并选择 `main` 分支。Build Command 留空（如必填则填写 `true`），Publish Directory 填 `.`，不需要环境变量。推送后可在 Render 查看部署状态和网站地址。
 
-纯前端架构，所有数据嵌入 HTML，无需数据库。
-- 前端：Tailwind CSS + Vanilla JS
-- 后端：Express.js（仅提供静态文件服务）
-- 存储：浏览器 localStorage（笔记+进度）
+## 其他静态托管
 
-## 本地运行
+将仓库根目录作为发布目录，构建命令留空。也可以只上传 `index.html` 和 `auth.js` 到同一目录。适用于 Netlify、Cloudflare Pages、对象存储或普通静态文件服务器。
 
-```bash
-npm install
-npm start
-# 访问 http://localhost:3000
-```
+## 本地预览
 
-## 部署到 Render
+在仓库根目录运行 `python3 -m http.server 3000`，然后访问 `http://localhost:3000`。也可以直接打开 `index.html`，但浏览器对本地文件的存储行为可能不同。
 
-1. 在 Render 创建 Web Service，连接 GitHub 仓库 `lbl1988/ee-pro-exam-site`
-2. 配置：
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-3. 无需数据库配置，直接部署
-
-## 直播课程来源
-
-所有直播课程链接均来自 B 站公开免费课程，通过 iframe 嵌入 B 站播放器直接播放：
-- 张工教育、珞研教育、仟帆教育、纳米教育、工控圈等权威机构
-
-## 章节知识来源
-
-依据《注册电气工程师供配电/发输变电专业考试大纲》整理。
+账户、笔记、进度和心得仅存于当前浏览器，不会同步或公开给其他用户。账户不是安全认证，请勿使用真实密码。清除浏览器数据会导致这些内容丢失。

@@ -201,7 +201,7 @@
       '</div>' +
       '<button type="submit" class="ee-btn ee-btn-primary ee-btn-block" id="ee-auth-submit">登录</button>' +
       '<p class="ee-auth-message" id="ee-auth-message"></p>' +
-      '<p class="ee-auth-hint">提示:用户数据保存在本地浏览器,纯前端演示用途</p>' +
+      '<p class="ee-auth-hint">账户仅保存在本地浏览器，不提供安全认证，请勿使用真实密码</p>' +
       '</form>' +
       '</div>';
     document.body.appendChild(modal);
@@ -252,6 +252,7 @@
     var confirmInput = document.getElementById('ee-auth-confirm-password');
 
     confirmGrp.style.display = 'none';
+    confirmInput.required = false;
     pwdInput.required = true;
     msgEl.textContent = '';
 

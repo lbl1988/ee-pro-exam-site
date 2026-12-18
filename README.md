@@ -2,8 +2,6 @@
 
 > 一站式注册电气工程师（供配电/发输变电）专业考试备考学习平台，集合章节知识、直播课程、历年真题、考试手册、学习笔记、报考指南、备考规划、考友分享等八大核心功能模块。
 
-[![Node.js](https://img.shields.io/badge/Node.js-14+-green.svg)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.x-blue.svg)](https://expressjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.x-cyan.svg)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
 
@@ -11,7 +9,7 @@
 
 ## 📚 项目简介
 
-本项目是为注册电气工程师专业考试备考者打造的纯前端学习平台，无需复杂的后端服务，支持本地离线运行。整合了全网优质备考资源（培训机构直播、历年真题讲解、核心规范标准、考友经验分享），提供系统性的学习路径规划、进度跟踪和知识管理，帮助考生高效备考、一次通关。
+本项目是为注册电气工程师专业考试备考者打造的纯前端学习平台，无需复杂的后端服务，无需应用服务器运行。整合了全网优质备考资源（培训机构直播、历年真题讲解、核心规范标准、考友经验分享），提供系统性的学习路径规划、进度跟踪和知识管理，帮助考生高效备考、一次通关。
 
 **适用人群**：
 - 正在备考注册电气工程师（供配电 / 发输变电）专业考试的考生
@@ -87,8 +85,8 @@
 
 ### 👥 考友分享
 - 精选高分上岸经验分享（一次通关 / 二战上岸 / 跨考经验 / 发输变电心得）
-- 支持用户发布备考心得、互相交流
-- 本地保存用户分享内容，可删除自己的帖子
+- 支持在当前浏览器记录备考心得，并删除自己的记录
+- 分享内容仅保存在本地，不会同步给其他用户或设备
 
 ---
 
@@ -102,9 +100,6 @@
 | Font Awesome 6.x | CDN | 图标库 |
 | JavaScript (ES6+) | - | 页面交互逻辑 |
 | localStorage | - | 用户数据本地持久化 |
-| **后端** | | |
-| Node.js | 14+ | 运行环境 |
-| Express.js | 4.x | 静态文件服务 |
 
 ---
 
@@ -112,49 +107,28 @@
 
 ```
 ee-pro-exam-site/
-├── public/                    # 前端静态资源目录
-│   ├── index.html            # 主页面（包含所有功能模块）
-│   └── auth.js               # 用户登录/注册/修改密码模块
-├── server/
-│   └── index.js              # Express.js 服务器入口
-├── package.json              # 项目配置 & 依赖
-└── README.md                 # 项目说明文档
+├── index.html                 # 主页面（包含所有功能模块）
+├── auth.js                    # 浏览器本地用户模块
+├── DEPLOY.md                  # 部署说明
+└── README.md
 ```
 
 ---
 
 ## 🚀 快速开始
 
-### 方式一：本地启动（推荐）
+克隆仓库后，直接打开 `index.html`，或在仓库根目录启动任意静态文件服务器。例如：
 
 ```bash
-# 1. 克隆或下载项目到本地
 git clone https://github.com/lbl1988/ee-pro-exam-site.git
 cd ee-pro-exam-site
-
-# 2. 安装依赖
-npm install
-
-# 3. 启动服务
-npm start
-
-# 4. 浏览器访问
-# http://localhost:3000
+python3 -m http.server 3000
+# 浏览器访问 http://localhost:3000
 ```
 
-### 方式二：直接打开 HTML
+无需安装 Node.js、数据库或后端依赖。Render 和其他静态托管平台的部署方法见 [DEPLOY.md](DEPLOY.md)。Tailwind CSS、Font Awesome 和视频等外部资源需要联网。
 
-直接双击 `public/index.html` 也可以运行（推荐使用 Chrome / Edge 浏览器）。
-
-> ⚠️ 注意：直接打开方式下，部分功能（如路由刷新）可能受限，建议采用方式一。
-
-### 方式三：部署到静态服务器
-
-将 `public/` 目录下的所有文件上传到任意静态托管服务即可使用：
-- GitHub Pages / Gitee Pages
-- Vercel / Netlify
-- 阿里云 OSS / 腾讯云 COS
-- Nginx / Apache
+本地账户仅用于在同一浏览器中区分用户，并非安全认证；密码不受服务器保护，请勿使用真实或重复使用的密码。笔记、进度和分享保存在当前浏览器，不能跨设备同步或向其他访问者发布；清除浏览器数据会删除这些内容。
 
 ---
 
