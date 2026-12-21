@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>注册电气工程师专业考试学习平台 · 2025</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册电气工程师专业考试学习平台</title>
+<meta name="description" content="供配电与发输变电专业考试学习资源、备考规划、笔记与进度管理。">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -256,7 +257,7 @@
       <div class="ee-brand-logo"><i class="fas fa-bolt"></i></div>
       <div>
         <div class="ee-brand-name">注册电气工程师 · 专业考试</div>
-        <div class="ee-brand-sub">供配电 / 发输变电 · 2025直播 · 权威手册</div>
+        <div class="ee-brand-sub">供配电 / 发输变电 · 课程回放 · 规范索引</div>
       </div>
     </div>
     <div class="flex-1"></div>
@@ -265,7 +266,7 @@
   <nav class="ee-nav-tabs">
     <button onclick="go('home')" class="ee-nav-tab active" data-tab="home"><i class="fas fa-home"></i> 首页</button>
     <button onclick="go('chapters')" class="ee-nav-tab" data-tab="chapters"><i class="fas fa-book"></i> 章节知识</button>
-    <button onclick="go('live')" class="ee-nav-tab" data-tab="live"><i class="fas fa-video"></i> 2025直播</button>
+    <button onclick="go('live')" class="ee-nav-tab" data-tab="live"><i class="fas fa-video"></i> 课程回放</button>
     <button onclick="go('papers')" class="ee-nav-tab" data-tab="papers"><i class="fas fa-file-alt"></i> 历年真题</button>
     <button onclick="go('manuals')" class="ee-nav-tab" data-tab="manuals"><i class="fas fa-book-open"></i> 考试手册</button>
     <button onclick="go('notes')" class="ee-nav-tab" data-tab="notes"><i class="fas fa-pencil-alt"></i> 学习笔记</button>
@@ -998,8 +999,8 @@ function biliPageUrl(bvid, page){return `https://www.bilibili.com/video/${bvid}$
 function loadData() {
   try { const n=localStorage.getItem('ee_pro_notes'); if(n) myNotes=JSON.parse(n); const p=localStorage.getItem('ee_pro_progress'); if(p) progressMap=JSON.parse(p);}catch(e){}
 }
-function saveNotes(){try{localStorage.setItem('ee_pro_notes',JSON.stringify(myNotes));}catch(e){}}
-function saveProgress(){try{localStorage.setItem('ee_pro_progress',JSON.stringify(progressMap));}catch(e){}}
+function saveNotes(){try{localStorage.setItem('ee_pro_notes',JSON.stringify(myNotes));return true;}catch(e){return false;}}
+function saveProgress(){try{localStorage.setItem('ee_pro_progress',JSON.stringify(progressMap));return true;}catch(e){return false;}}
 
 // ============ 路由 ============
 function go(view){
@@ -1054,7 +1055,7 @@ function renderHome(){
         </div>
         <div onclick="go('live')" class="ee-section-card" style="border-top-color:#6c5ce7;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#6c5ce7,#1a5276);"><i class="fas fa-video"></i></div>
-          <h3>2025直播课程</h3>
+          <h3>2025课程回放</h3>
           <div class="ee-card-sub">基础/精讲/冲刺 三级分层</div>
           <p>张工教育、珞研、仟帆、纳米教育、工控圈等权威机构课程，B站嵌入直接播放</p>
         </div>
@@ -1105,7 +1106,7 @@ function renderChapters(){
     <div class="fade-in">
       <div class="ee-page-header">
         <h2><i class="fas fa-book"></i> 章节知识</h2>
-        <p>按考试大纲整理 · 每章含核心概念、关键公式、规范依据</p>
+        <p>章节内容供学习参考，考试范围、规范版本及条文请核对当年官方考试大纲和现行标准。</p>
       </div>
       <div class="ee-tabs mb-4">
         <button onclick="switchProType('gongpei')" class="ee-tab ${currentProType==='gongpei'?'active':''}"><i class="fas fa-plug"></i> 供配电专业</button>
@@ -1231,7 +1232,7 @@ function renderLive(){
         <div class="flex items-center justify-between flex-wrap gap-3">
           <div>
             <span class="ee-hero-badge"><i class="fas fa-tv"></i> 直播课堂</span>
-            <h2 style="font-size:24px;font-weight:700;margin-bottom:6px;"><i class="fas fa-video" style="color:var(--ee-accent-orange);"></i> 2025直播课程</h2>
+            <h2 style="font-size:24px;font-weight:700;margin-bottom:6px;"><i class="fas fa-video" style="color:var(--ee-accent-orange);"></i> 2025课程回放</h2>
             <p>供配电 ${gpList.length} 门 · 发输变电 ${fsList.length} 门 · 真题精讲 ${zhentiList.length} 门 · 六大机构联授</p>
           </div>
           <div class="grid grid-cols-4 gap-3 text-center">
@@ -1267,7 +1268,7 @@ function liveCard(c,levels,levelColors){
   const statusBadge=status==='done'?'<span class="ee-status-done"><i class="fas fa-check"></i> 已学完</span>':status==='learning'?'<span class="ee-status-learning"><i class="fas fa-circle" style="font-size:6px;"></i> 学习中</span>':'';
   const isZhenti=c.id.startsWith('gp-z')||c.id.startsWith('fs-z');
   const zhentiBadge=isZhenti?'<span class="ee-zhenti-badge"><i class="fas fa-file-alt"></i> 真题</span>':'';
-  const duration=c.duration?`${Math.floor(c.duration/60)}分`:'';
+  const duration=c.duration?`${c.duration}分钟`:'';
   return `
     <div class="ee-video-card" onclick="openLiveDetail('${c.id}')">
       <div class="ee-video-thumb">
@@ -1502,7 +1503,7 @@ function openPaperDetail(id){
           </div>
           <div class="flex gap-2 flex-wrap">
             <a href="${pageUrl}" target="_blank" rel="noopener" class="ee-btn ee-btn-bili"><i class="fab fa-bilibili"></i> 前往B站观看（备用链接）</a>
-            <a href="${paper.pdfUrl}" target="_blank" rel="noopener" class="ee-btn ee-btn-pdf"><i class="fas fa-download"></i> 下载PDF真题</a>
+            <a href="${paper.pdfUrl}" target="_blank" rel="noopener" class="ee-btn ee-btn-pdf"><i class="fas fa-download"></i> 查看外部资料</a>
           </div>
 
           <!-- 学习笔记 -->
@@ -1667,7 +1668,8 @@ function renderNotes(){
     <div class="fade-in">
       <div class="ee-page-header">
         <h2><i class="fas fa-pencil-alt"></i> 我的学习笔记 <span class="text-sm font-normal" style="color:var(--ee-text-light);">（${filtered.length} 条）</span></h2>
-        <p>本地存储 · 随学随记 · 自动保存</p>
+        <p>笔记和进度保存在当前浏览器，清除浏览器数据会丢失。请定期导出备份。</p>
+        <button class="ee-btn ee-btn-outline" onclick="exportStudyData()">导出笔记与进度</button> <label class="ee-btn ee-btn-outline" style="display:inline-flex;cursor:pointer;">导入备份<input type="file" accept="application/json,.json" onchange="importStudyData(this)" hidden></label>
       </div>
       ${filtered.length===0?`<div class="ee-panel" style="padding:48px;text-align:center;color:var(--ee-text-light);"><i class="far fa-edit" style="font-size:32px;color:var(--ee-primary-light);margin-bottom:12px;"></i><div>还没有笔记，去章节知识或直播课程中边学边记笔记吧</div></div>`:
         `<div class="space-y-2">${filtered.map(([k,v])=>{
@@ -1685,9 +1687,30 @@ function renderNotes(){
 }
 function jumpToNote(key){
   const [type,id]=key.split(':');
-  if(type==='chapter') openChapter(id);
-  else if(type==='live') openLiveDetail(id);
-  else if(type==='paper') openPaperDetail(id);
+  searchKw=''; const search=document.getElementById('search'); if(search) search.value='';
+  if(type==='chapter'){currentProType=id.startsWith('fs-')?'fasong':'gongpei'; go('chapters'); openChapter(id);}
+  else if(type==='live'){go('live'); openLiveDetail(id);}
+  else if(type==='paper'){go('papers'); openPaperDetail(id);}
+}
+
+function exportStudyData(){
+  if(!saveNotes() || !saveProgress()){toast('保存失败，请检查浏览器存储空间','error');return;}
+  const data={format:'ee-pro-study-backup',version:1,exportedAt:new Date().toISOString(),notes:myNotes,progress:progressMap};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const link=document.createElement('a'); link.href=url; link.download='ee-pro-study-backup.json'; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function importStudyData(input){
+  const file=input.files[0]; if(!file)return;
+  try{
+    if(file.size>5*1024*1024) throw new Error('备份文件不能超过 5 MB');
+    const data=JSON.parse(await file.text());
+    const validObject=o=>o && typeof o==='object' && !Array.isArray(o);
+    if(data.format!=='ee-pro-study-backup'||data.version!==1||!validObject(data.notes)||!validObject(data.progress)||Object.values(data.notes).some(v=>typeof v!=='string')||Object.values(data.progress).some(v=>!['planned','learning','done'].includes(v))) throw new Error('备份文件格式不正确');
+    if(!confirm('导入将覆盖当前浏览器中的笔记和进度，是否继续？')) return;
+    const oldNotes=myNotes, oldProgress=progressMap; myNotes=data.notes; progressMap=data.progress;
+    if(!saveNotes()||!saveProgress()){myNotes=oldNotes;progressMap=oldProgress;saveNotes();saveProgress();throw new Error('保存失败，请检查浏览器存储空间');}
+    toast('备份已导入','success'); renderNotes();
+  }catch(e){toast(e.message||'导入失败','error');}finally{input.value='';}
 }
 
 // ============ 笔记自动保存 ============
@@ -1699,14 +1722,14 @@ function onNoteInput(key){
   if(statusEl){statusEl.textContent='保存中…'; statusEl.className='text-[10px] text-amber-500';}
   myNotes[key]=area.value;
   clearTimeout(noteTimer);
-  noteTimer=setTimeout(()=>{saveNotes(); if(statusEl){statusEl.textContent='已保存 · '+new Date().toLocaleTimeString(); statusEl.className='text-[10px] text-emerald-500';}},600);
+  noteTimer=setTimeout(()=>{const saved=saveNotes(); if(statusEl){statusEl.textContent=saved?'已保存 · '+new Date().toLocaleTimeString():'保存失败，请检查浏览器存储空间'; statusEl.className=saved?'text-[10px] text-emerald-500':'text-[10px] text-red-500';}},600);
 }
 
 // ============ 学习状态 ============
 function setStatus(key,status){
   progressMap[key]=status;
-  saveProgress();
-  toast('学习状态已更新：'+({planned:'计划学习',learning:'学习中',done:'已学完'}[status]),'success');
+  const saved=saveProgress();
+  toast(saved?'学习状态已更新：'+({planned:'计划学习',learning:'学习中',done:'已学完'}[status]):'保存失败，请检查浏览器存储空间',saved?'success':'error');
   if(currentView==='chapters') renderChapterDetail();
   else if(currentView==='live'){if(currentLiveId) openLiveDetail(currentLiveId); else renderLive();}
   else if(currentView==='papers'){if(currentPaperId) openPaperDetail(currentPaperId); else renderPastPapers();}
@@ -1758,7 +1781,7 @@ function renderGuide(){
               <tr><td>本科及以上</td><td>累计工作 <b>满4年</b></td><td>累计工作 <b>满6年</b></td></tr>
               <tr style="background:#f8fafc"><td>大专</td><td>累计工作 <b>满6年</b></td><td>累计工作 <b>满8年</b></td></tr>
             </table>
-            <div class="tip">工作年限计算截止到报考当年12月31日。</div>
+            <div class="tip">此表仅为简要参考，学历、专业、工作年限及其他报考条件请核对当年官方公告。</div>
           </div>
         </div>
 
@@ -1778,8 +1801,8 @@ function renderGuide(){
               <tr style="background:#f1f5f9"><th>日期</th><th>时段</th><th>科目</th><th>分值/说明</th></tr>
               <tr><td rowspan="2">第一天</td><td>上午</td><td>专业知识（上）</td><td>100分（单选40+多选30）</td></tr>
               <tr style="background:#f8fafc"><td>下午</td><td>专业知识（下）</td><td>100分，合格线约120分/200分</td></tr>
-              <tr><td rowspan="2">第二天</td><td>上午</td><td>专业案例（上）</td><td>50题选25/100分</td></tr>
-              <tr style="background:#f8fafc"><td>下午</td><td>专业案例（下）</td><td>50题选25/100分，合格线约120分/200分</td></tr>
+              <tr><td rowspan="2">第二天</td><td>上午</td><td>专业案例（上）</td><td>题量、选答要求及分值请以当年官方说明为准</td></tr>
+              <tr style="background:#f8fafc"><td>下午</td><td>专业案例（下）</td><td>题量、选答要求及分值请以当年官方说明为准，合格线约120分/200分</td></tr>
             </table>
             <div class="tip">专业考试知识和案例均需分别达标才算通过。</div>
           </div>
