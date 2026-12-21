@@ -4,7 +4,9 @@
 
 ## Render
 
-创建 Static Site，连接本仓库并选择 `main` 分支。Build Command 留空（如必填则填写 `true`），Publish Directory 填 `.`，不需要环境变量。推送后可在 Render 查看部署状态和网站地址。
+可以使用仓库中的 `render.yaml` 创建 Render Blueprint，连接仓库并选择要部署的分支。也可以手动创建 Static Site，Build Command 填写 `true`，Publish Directory 填 `.`，不需要环境变量。推送后可在 Render 查看部署状态和网站地址。
+
+Blueprint 只定义服务配置；首次创建服务仍需要在 Render 控制台连接仓库并确认部署。
 
 ## 其他静态托管
 

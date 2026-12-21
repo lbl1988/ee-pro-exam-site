@@ -1026,11 +1026,11 @@ function renderHome(){
   app.innerHTML=`
     <div class="fade-in space-y-5">
       <section class="ee-hero">
-        <span class="ee-hero-badge"><i class="fas fa-graduation-cap"></i> 2025备考季</span>
+        <span class="ee-hero-badge"><i class="fas fa-graduation-cap"></i> 专业考试备考</span>
         <h1>注册电气工程师 · 专业考试</h1>
-        <p>2025年课程 · 供配电 & 发输变电 · 权威机构直播 · 全程陪跑</p>
+        <p>供配电 & 发输变电 · 课程回放 · 历年真题 · 学习笔记</p>
         <div class="flex gap-3 flex-wrap mt-4">
-          <button onclick="go('live')" class="ee-hero-btn"><i class="fas fa-tv"></i> 观看直播</button>
+          <button onclick="go('live')" class="ee-hero-btn"><i class="fas fa-tv"></i> 观看课程</button>
           <button onclick="go('papers')" class="ee-hero-btn"><i class="fas fa-file-alt"></i> 历年真题</button>
           <button onclick="go('chapters')" class="ee-hero-btn"><i class="fas fa-book"></i> 章节知识</button>
           <button onclick="go('manuals')" class="ee-hero-btn"><i class="fas fa-book-open"></i> 考试手册</button>
@@ -1061,8 +1061,8 @@ function renderHome(){
         <div onclick="go('papers')" class="ee-section-card" style="border-top-color:#f39c12;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#f39c12,#e67e22);"><i class="fas fa-file-alt"></i></div>
           <h3>历年真题</h3>
-          <div class="ee-card-sub">2011-2025年 · 视频+PDF</div>
-          <p>冯胤清、Wasy电堂、BTL等真题讲解，覆盖供配电/发输变电双专业上下午卷</p>
+          <div class="ee-card-sub">2011-2025年部分资料 · 视频及外部资料</div>
+          <p>冯胤清、Wasy电堂、BTL等真题讲解，收录供配电及发输变电部分真题讲解，具体以列表为准</p>
         </div>
         <div onclick="go('manuals')" class="ee-section-card" style="border-top-color:#27ae60;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#27ae60,#1e8449);"><i class="fas fa-book-open"></i></div>
@@ -1545,7 +1545,7 @@ function openPaperDetail(id){
           <div class="ee-panel sticky top-32">
             <h3 class="ee-panel-title"><i class="fas fa-clipboard-list"></i> 报考查询</h3>
             <div class="space-y-2.5 text-sm">
-              <a href="http://www.cpta.com.cn" target="_blank" rel="noopener" class="flex items-center gap-2 p-2.5 rounded-lg transition-colors" style="background:#eaf2f8;color:var(--ee-primary);">
+              <a href="https://www.cpta.com.cn" target="_blank" rel="noopener" class="flex items-center gap-2 p-2.5 rounded-lg transition-colors" style="background:#eaf2f8;color:var(--ee-primary);">
                 <span class="text-lg"><i class="fas fa-globe"></i></span>
                 <div>
                   <div class="font-medium">中国人事考试网</div>
@@ -1560,8 +1560,8 @@ function openPaperDetail(id){
                 </div>
               </a>
               <div class="p-2.5 rounded-lg" style="background:#fef9e7;color:#7e5109;">
-                <div class="font-medium text-xs mb-1"><i class="far fa-clock"></i> 2025年考试时间</div>
-                <div class="text-xs">预计 10月中旬（以官方通知为准）</div>
+                <div class="font-medium text-xs mb-1"><i class="far fa-clock"></i> 考试时间</div>
+                <div class="text-xs">请以当年官方通知为准</div>
               </div>
             </div>
           </div>
@@ -1718,7 +1718,7 @@ function renderGuide(){
   app.innerHTML=`
     <div class="fade-in space-y-5">
       <section class="ee-hero" style="background:linear-gradient(135deg,#2980b9,#3498db);">
-        <span class="ee-hero-badge"><i class="fas fa-clipboard-list"></i> 2025报考季</span>
+        <span class="ee-hero-badge"><i class="fas fa-clipboard-list"></i> 报考信息参考</span>
         <h1>注册电气工程师 · 报考指南</h1>
         <p>考试介绍 · 报名条件 · 工作年限 · 科目分值 · 时间节点</p>
       </section>
@@ -1790,18 +1790,18 @@ function renderGuide(){
           <h3 class="ee-panel-title"><i class="fas fa-calendar-alt"></i> 四、重要时间节点</h3>
           <div class="content-box">
             <ul>
-              <li><b>报名时间</b>：预计 2025年8月~9月（各省略有差异）</li>
-              <li><b>考试时间</b>：预计 2025年10月中旬（基础+专业同期）</li>
+              <li><b>报名时间</b>：请以当地人事考试机构当年公告为准</li>
+              <li><b>考试时间</b>：请以当年官方考试计划为准</li>
               <li><b>成绩查询</b>：考后约2-3个月（12月~次年1月）</li>
               <li><b>证书领取</b>：次年3月~6月陆续发放</li>
             </ul>
             <h4>官方入口</h4>
             <div class="space-y-2 mt-2">
-              <a href="http://www.cpta.com.cn" target="_blank" rel="noopener" class="ee-btn ee-btn-primary" style="display:inline-flex;"><i class="fas fa-globe"></i> 中国人事考试网（报名/成绩）</a>
+              <a href="https://www.cpta.com.cn" target="_blank" rel="noopener" class="ee-btn ee-btn-primary" style="display:inline-flex;"><i class="fas fa-globe"></i> 中国人事考试网（报名/成绩）</a>
               <a href="https://www.mohurd.gov.cn" target="_blank" rel="noopener" class="ee-btn ee-btn-outline" style="display:inline-flex;"><i class="fas fa-landmark"></i> 住建部执业资格中心（政策）</a>
             </div>
             <div class="mt-3 ee-tip-box">
-              <i class="fas fa-exclamation-triangle"></i> 以上时间为参考预估，具体以官方通知为准。建议收藏本页面，报名季实时更新。
+              <i class="fas fa-exclamation-triangle"></i> 报名、考试、成绩及证书时间请以官方通知为准。
             </div>
           </div>
         </div>

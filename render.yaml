@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ee-pro-exam-site
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: .
