@@ -276,6 +276,7 @@
   </nav>
 </header>
 
+<aside id="resources2026" class="max-w-7xl mx-auto px-4 pt-4" aria-label="2026年资料检索"></aside>
 <main id="app" class="max-w-7xl mx-auto px-4 py-6"></main>
 
 <footer class="text-center text-xs text-slate-400 py-6">注册电气工程师专业考试学习平台 · 供配电 & 发输变电 · 2025课程 · 历年真题</footer>
@@ -1002,9 +1003,39 @@ function loadData() {
 function saveNotes(){try{localStorage.setItem('ee_pro_notes',JSON.stringify(myNotes));return true;}catch(e){return false;}}
 function saveProgress(){try{localStorage.setItem('ee_pro_progress',JSON.stringify(progressMap));return true;}catch(e){return false;}}
 
+// ============ 2026 年资料检索 ============
+// 外部检索结果由来源网站实时提供，不代表本站已核实或收录。
+const resources2026={
+  home:['2026 年资料导航','报考信息请核对官方公告；课程、试题和标准请核对原始来源与适用版本。','2026 注册电气工程师 专业考试'],
+  chapters:['2026 年章节学习','现有章节为历史学习资料；请对照 2026 年考试大纲和适用标准核实知识点。','2026 注册电气工程师 专业考试 章节精讲'],
+  live:['2026 年课程检索','下方课程为既有资料，年份和内容以课程页面为准；可检索 2026 年课程。','2026 注册电气工程师 专业考试 课程'],
+  papers:['2026 年真题检索','本站尚无经过核实的 2026 年真题条目；请核对题目年份、专业及版权。','2026 注册电气工程师 专业考试 真题解析'],
+  manuals:['2026 年规范核验','规范清单仅作索引，请核对 2026 年考试指定标准及其版本，勿直接将历史清单当作当年清单。','2026 注册电气工程师 专业考试 规范'],
+  notes:['2026 年学习笔记','可在章节、课程和真题中记录 2026 年学习要点，并定期导出备份。','2026 注册电气工程师 备考笔记'],
+  guide:['2026 年报考信息','2026 年考试安排、报名条件和成绩信息请以人事考试机构发布的当年公告为准。','2026 注册电气工程师 报考指南'],
+  plan:['2026 年备考参考','既有规划可作为学习模板；请结合实际考试安排、基础和剩余时间调整。','2026 注册电气工程师 备考规划'],
+  share:['2026 年备考经验','可查找 2026 年考生经验，分享内容仅作个人参考，报考规则请以官方公告为准。','2026 注册电气工程师 考试经验']
+};
+function renderResources2026(view){
+  const info=resources2026[view];
+  const panel=document.getElementById('resources2026');
+  if(!info){panel.innerHTML='';return;}
+  const search='https://search.bilibili.com/all?keyword='+encodeURIComponent(info[2]);
+  panel.innerHTML=`<div class="ee-panel" style="padding:14px 16px;border-left:4px solid #2e86c1;">
+    <strong style="color:var(--ee-primary-dark);">${info[0]}</strong>
+    <p style="font-size:13px;color:var(--ee-text-gray);margin:6px 0;">${info[1]}</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+      <a href="https://www.cpta.com.cn/" target="_blank" rel="noopener noreferrer" style="color:var(--ee-primary);">中国人事考试网 ↗</a>
+      <a href="https://www.mohurd.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:var(--ee-primary);">住房城乡建设部 ↗</a>
+      <a href="${search}" target="_blank" rel="noopener noreferrer" style="color:var(--ee-primary);">B站检索相关资料 ↗</a>
+    </div><p style="font-size:12px;color:var(--ee-text-gray);margin:6px 0 0;">外部搜索结果并非本站审核或推荐，具体年份和可用性请自行核实。</p>
+  </div>`;
+}
+
 // ============ 路由 ============
 function go(view){
   currentView=view;
+  renderResources2026(view);
   document.querySelectorAll('.ee-nav-tab').forEach(b=>{
     b.classList.toggle('active', b.dataset.tab===view);
   });
