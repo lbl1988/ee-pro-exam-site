@@ -900,7 +900,7 @@ const standardManuals = [
   { name: 'GB 50545-2010', title: '110kV~750kV架空输电线路设计规范', category: '发输变电' },
   { name: 'DL/T 5053-2012', title: '火力发电厂职业安全卫生设计规程', category: '发输变电' },
   { name: 'GB 50060-2008', title: '3～110kV高压配电装置设计规范', category: '发输变电', currentStatus:'编号及名称已核验', sourceUrl:'https://www.nea.gov.cn/135837763_14793790193281n.pdf#page=46' },
-  // ===== 两专业公共基础 =====
+  // ===== 两方向通用专业规范 =====
   { name: '工程建设标准强制性条文', title: '电力工程部分/房屋建筑部分', category: '供配电/发输变电' },
   { name: 'GB/T 50065-2011', title: '交流电气装置的接地设计规范', category: '供配电/发输变电', currentStatus:'编号及名称已核验', sourceUrl:'https://prpq.nea.gov.cn/uploads/file1/20240911/66e1071abaa30.pdf#page=44' },
   { name: 'GB/T 16895.3-2024', title: '低压电气装置：接地配置和保护导体', category: '供配电',currentStatus:'现行',effectiveDate:'2025-07-01',sourceUrl:'https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FAFEB3C9E74F2698D5AED79F1A6F6E39' },
@@ -982,6 +982,7 @@ let currentProType = 'gongpei';
 let currentChapterId = null;
 let currentLiveId = null;
 let currentPaperYear = null;
+let currentPaperType = 'all';
 let currentPaperCat = 'all'; // 'all' | '供配电' | '发输变电'
 let currentPaperId = null;
 let currentCategory = 'all';
@@ -1018,13 +1019,13 @@ function sourceLink(url,label){
 function renderResources2026(view){
   const o=VERIFIED_2026.official;
   const info={
-    home:['2026 年资料归档','考试已结束，查分日期待正式公告。已核验5项机构真题解析入口和课程目录。',[[o.notice,'2026 官方考务通知'],[o.scores,'成绩查询入口']]],
+    home:['2026 年资料归档','考试已结束，查分日期待正式公告。本专业站已核验2项专业知识真题解析和4项专业课程资料入口。',[[o.notice,'2026 官方考务通知'],[o.scores,'成绩查询入口']]],
     chapters:['章节知识与考试大纲','现有知识点属于学习索引，不等同当年官方完整考纲。',[[o.pqrc,'考试大纲及指定目录'],[o.standards,'国家标准查询']]],
     live:['2026 年课程目录','可按年份和方向筛选。机构目录已核验，具体课节及播放权限以原站为准。',[]],
-    papers:['2026 年真题解析','5项为机构解析外链，非官方答案；未核实的专业下午卷与案例列为待补齐。',[]],
+    papers:['2026 年真题解析','本站只收录供配电、发输变电专业知识及专业案例。2026年已核验2项机构解析入口；其余6场待核验。',[]],
     manuals:['规范版本核验','现行工程标准与考试指定版本须分别核验。2026年官方完整指定目录尚未取得。',[[o.pqrc,'住建部注册中心'],[o.standards,'国标全文公开系统'],['https://www.nea.gov.cn/','国家能源局']]],
-    notes:['学习笔记','2026年新资源与既有笔记使用相同本地保存机制，不改变备份格式。',[]],
-    guide:['2026 年报考信息','以下为已核验的历史年度考务安排。2027年考试日期尚未确认。',[[o.notice,'福建官方通知'],[o.hunan,'湖南官方通知'],[o.scores,'成绩查询']]],
+    notes:['学习笔记','专业考试笔记和进度仍保存在本地；上一版基础考试资料的历史笔记也保留。',[]],
+    guide:['2026 年专业考试报考信息','以下为专业知识及专业案例的历史年度考务安排。2027年考试日期尚未确认。',[[o.notice,'福建官方通知'],[o.hunan,'湖南官方通知'],[o.scores,'成绩查询'],[o.foundationProject,'基础考试独立项目']]],
     plan:['2027 年备考准备','2026考试已结束，可参考下方六个月规划；请等待2027年正式考试安排。',[[o.cpta,'中国人事考试网'],[o.pqrc,'住建部注册中心']]],
     share:['考友经验','经验仅供交流，报名与考试规则请以官方公告为准。',[[o.notice,'2026官方考务通知']]]
   }[view];
@@ -1070,7 +1071,7 @@ function openExternalResourceDetail(r,kind){
       <p class="text-sm mb-2">${escapeHtml(r.verificationStatus)}。 ${escapeHtml(resourceAccessLabel(r))}。</p>
       <p class="text-xs mb-3">核验日期：${r.checkedAt}${r.updatedAt?' · 来源更新：'+r.updatedAt:''}</p>
       <p class="text-sm mb-3">${escapeHtml(r.description||r.desc)}</p>
-      ${sourceLink(r.sourceUrl,'打开原始来源（新窗口）')}
+      ${r.archived?sourceLink(VERIFIED_2026.official.foundationProject,'基础考试独立项目（历史笔记保留）'):sourceLink(r.sourceUrl,'打开原始来源（新窗口）')}
     </div>
     <div class="ee-panel">
       <h3 class="ee-panel-title">学习进度与笔记</h3>
@@ -1110,7 +1111,7 @@ function renderHome(){
       <section class="ee-hero">
         <span class="ee-hero-badge"><i class="fas fa-graduation-cap"></i> 专业考试备考</span>
         <h1>注册电气工程师 · 专业考试</h1>
-        <p>供配电 & 发输变电 · 课程回放 · 历年真题 · 学习笔记</p>
+        <p>供配电 / 发输变电 · 专业知识与专业案例 · 学习笔记</p>
         <div class="flex gap-3 flex-wrap mt-4">
           <button onclick="go('live')" class="ee-hero-btn"><i class="fas fa-tv"></i> 观看课程</button>
           <button onclick="go('papers')" class="ee-hero-btn"><i class="fas fa-file-alt"></i> 历年真题</button>
@@ -1137,7 +1138,7 @@ function renderHome(){
         <div onclick="go('live')" class="ee-section-card" style="border-top-color:#6c5ce7;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#6c5ce7,#1a5276);"><i class="fas fa-video"></i></div>
           <h3>课程回放与资料目录</h3>
-          <div class="ee-card-sub">基础/精讲/冲刺 三级分层</div>
+          <div class="ee-card-sub">专业入门/精讲/冲刺 三级分层</div>
           <p>既有课程视频与已核验2026年机构目录，外链访问权限以来源为准</p>
         </div>
         <div onclick="go('papers')" class="ee-section-card" style="border-top-color:#f39c12;">
@@ -1162,7 +1163,7 @@ function renderHome(){
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#d35400,#a04000);"><i class="fas fa-calendar-check"></i></div>
           <h3>备考规划</h3>
           <div class="ee-card-sub">6个月分阶段通关方案</div>
-          <p>基础夯实→专项突破→冲刺模考三阶段规划，在职考生每日2小时高效学习节奏</p>
+          <p>专业知识梳理→专项突破→冲刺模考三阶段规划，在职考生每日2小时高效学习节奏</p>
         </div>
         <div onclick="go('notes')" class="ee-section-card" style="border-top-color:#e74c3c;">
           <div class="ee-card-icon" style="background:linear-gradient(135deg,#e74c3c,#c0392b);"><i class="fas fa-pencil-alt"></i></div>
@@ -1249,7 +1250,7 @@ function renderChapterDetail(){
 // ============ 直播课程 ============
 function renderLive(){
   const app=document.getElementById('app');
-  const levels={basic:'基础班',advanced:'精讲班',sprint:'冲刺班'};
+  const levels={basic:'专业入门班',advanced:'精讲班',sprint:'冲刺班'};
   const levelColors={basic:'ee-level-basic',advanced:'ee-level-advanced',sprint:'ee-level-sprint'};
   const gpList=liveCourses.filter(c=>c.category==='供配电'&&courseIsLegacy(c));
   const fsList=liveCourses.filter(c=>c.category==='发输变电'&&courseIsLegacy(c));
@@ -1294,7 +1295,7 @@ function renderLive(){
     body = `
       <h3 class="ee-section-title">2026年已核验课程目录（${VERIFIED_2026.courses.length}项）</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">${VERIFIED_2026.courses.map(c=>externalResourceCard(c,'live')).join('')}</div>
-      ${sectionHeader('供配电专业课程', '20门 · 基础班/精讲班/冲刺班 三级分层', gpList.length, gpDone, '#2e86c1', '供配电')}
+      ${sectionHeader('供配电专业课程', '20门 · 专业入门班/精讲班/冲刺班 三级分层', gpList.length, gpDone, '#2e86c1', '供配电')}
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         ${gpList.filter(c=>!c.id.startsWith('gp-z')).map(c=>liveCard(c,levels,levelColors)).join('')}
       </div>
@@ -1335,12 +1336,11 @@ function renderLive(){
         <button onclick="setCourseYear('2026')" class="ee-filter-btn ${currentCourseYear==='2026'?'active':''}">2026</button>
         <button onclick="setCourseYear('legacy')" class="ee-filter-btn ${currentCourseYear==='legacy'?'active':''}">既有课程</button>
         <button onclick="setFilter('category','all')" class="ee-filter-btn ${currentCategory==='all'?'active':''}">全部专业</button>
-        <button onclick="setFilter('category','基础考试')" class="ee-filter-btn ${currentCategory==='基础考试'?'active':''}">基础考试</button>
         <button onclick="setFilter('category','供配电')" class="ee-filter-btn ${currentCategory==='供配电'?'active':''}"><i class="fas fa-plug"></i> 供配电</button>
         <button onclick="setFilter('category','发输变电')" class="ee-filter-btn ${currentCategory==='发输变电'?'active':''}"><i class="fas fa-bolt"></i> 发输变电</button>
         <button onclick="setZhenti(!currentZhenti)" class="ee-filter-btn ${currentZhenti?'active-orange':''}"><i class="fas fa-file-alt"></i> 只看真题（${zhentiList.length}门）</button>
         <button onclick="setFilter('level','all')" class="ee-filter-btn ${currentLevel==='all'?'active':''}">全部级别</button>
-        <button onclick="setFilter('level','basic')" class="ee-filter-btn ${currentLevel==='basic'?'active':''}">基础班</button>
+        <button onclick="setFilter('level','basic')" class="ee-filter-btn ${currentLevel==='basic'?'active':''}">专业入门班</button>
         <button onclick="setFilter('level','advanced')" class="ee-filter-btn ${currentLevel==='advanced'?'active':''}">精讲班</button>
         <button onclick="setFilter('level','sprint')" class="ee-filter-btn ${currentLevel==='sprint'?'active':''}">冲刺班</button>
         ${(currentCategory!=='all'||currentLevel!=='all'||currentZhenti||searchKw||currentCourseYear!=='all')?`<button onclick="resetLiveFilters()" class="ee-filter-btn" style="border-color:#f5b7b1;color:#e74c3c;"><i class="fas fa-times"></i> 清除筛选</button>`:''}
@@ -1384,7 +1384,7 @@ function liveCard(c,levels,levelColors){
     </div>`;
 }
 function openLiveDetail(id){
-  const c=liveCourses.find(x=>x.id===id);
+  const c=liveCourses.find(x=>x.id===id)||VERIFIED_2026.archivedFoundation.courses.find(x=>x.id===id&&(myNotes['live:'+id]||progressMap['live:'+id]));
   if(!c) return;
   currentLiveId=id;
   if(c.sourceType==='provider') return openExternalResourceDetail(c,'live');
@@ -1455,8 +1455,6 @@ function renderPastPapers(){
   const fsPapers = pastPapersData.reduce((s,y)=>s+y.papers.filter(p=>p.category==='发输变电').length,0);
   const gpDone = pastPapersData.reduce((s,y)=>s+y.papers.filter(p=>p.category==='供配电' && (progressMap['paper:'+p.id]==='done')).length,0);
   const fsDone = pastPapersData.reduce((s,y)=>s+y.papers.filter(p=>p.category==='发输变电' && (progressMap['paper:'+p.id]==='done')).length,0);
-  const commonPapers=VERIFIED_2026.papers.filter(p=>p.category==='公共基础');
-  const commonDone=commonPapers.filter(p=>progressMap['paper:'+p.id]==='done').length;
   const years = pastPapersData.map(y=>y.year);
 
   // 生成渲染：按类别分组
@@ -1465,6 +1463,7 @@ function renderPastPapers(){
     let sectionList = pastPapersData.map(y=> ({year:y.year, papers:y.papers.filter(p=>p.category===cat)}))
       .filter(y=>y.papers.length>0);
     if(currentPaperYear) sectionList = sectionList.filter(y=>y.year===currentPaperYear);
+    if(currentPaperType!=='all') sectionList=sectionList.map(y=>({...y,papers:y.papers.filter(p=>p.type.startsWith(currentPaperType))})).filter(y=>y.papers.length);
     if(searchKw) sectionList = sectionList.map(y=>({...y,papers:y.papers.filter(p=>[String(y.year),p.type,p.desc,p.videoTeacher,p.title,p.category,p.time,p.sourceName].some(v=>(v||'').toLowerCase().includes(searchKw)))})).filter(y=>y.papers.length);
 
     const sectionBody = sectionList.map(y=>`
@@ -1495,7 +1494,6 @@ function renderPastPapers(){
       </section>`;
   }
 
-  const showCommon=currentPaperCat==='all'||currentPaperCat==='公共基础';
   const showGp = currentPaperCat==='all' || currentPaperCat==='供配电';
   const showFs = currentPaperCat==='all' || currentPaperCat==='发输变电';
 
@@ -1513,41 +1511,45 @@ function renderPastPapers(){
             <div class="ee-hero-stat"><div class="num">${totalYears}</div><div class="lbl">年份覆盖</div></div>
             <div class="ee-hero-stat"><div class="num">${gpPapers}</div><div class="lbl">供配电真题</div></div>
             <div class="ee-hero-stat"><div class="num">${fsPapers}</div><div class="lbl">发输变电真题</div></div>
-            <div class="ee-hero-stat"><div class="num">${gpDone+fsDone+commonDone}<span class="text-xs opacity-70">/${totalPapers}</span></div><div class="lbl">已学完</div></div>
+            <div class="ee-hero-stat"><div class="num">${gpDone+fsDone}<span class="text-xs opacity-70">/${totalPapers}</span></div><div class="lbl">已学完</div></div>
           </div>
         </div>
       </section>
 
-      <!-- 筛选：专业 + 年份 -->
+      <!-- 筛选：专业方向 + 科目 + 年份 -->
       <div class="ee-panel mb-5">
         <div class="flex gap-2 flex-wrap text-xs mb-2 items-center">
           <span class="font-medium" style="color:var(--ee-text-gray);"><i class="fas fa-folder-open"></i> 专业筛选：</span>
-          ${(['all','公共基础','供配电','发输变电']).map(c=>{
-            const labels={all:'全部专业','公共基础':'公共基础（'+commonPapers.length+'项）','供配电':'<i class="fas fa-plug"></i> 供配电（'+gpPapers+'份）','发输变电':'<i class="fas fa-bolt"></i> 发输变电（'+fsPapers+'份）'};
+          ${(['all','供配电','发输变电']).map(c=>{
+            const labels={all:'全部专业','供配电':'<i class="fas fa-plug"></i> 供配电（'+gpPapers+'份）','发输变电':'<i class="fas fa-bolt"></i> 发输变电（'+fsPapers+'份）'};
             const active = currentPaperCat===c;
             return `<button onclick="setPaperCat('${c}')" class="ee-filter-btn ${active?'active':''}">${labels[c]}</button>`;
           }).join('')}
+        </div>
+        <div class="flex gap-2 flex-wrap text-xs mb-2 items-center">
+          <span class="font-medium" style="color:var(--ee-text-gray);">科目筛选：</span>
+          ${['all','专业知识','专业案例'].map(t=>`<button onclick="setPaperType('${t}')" class="ee-filter-btn ${currentPaperType===t?'active':''}">${t==='all'?'全部科目':t}</button>`).join('')}
         </div>
         <div class="flex gap-2 flex-wrap text-xs items-center">
           <span class="font-medium" style="color:var(--ee-text-gray);"><i class="far fa-calendar"></i> 年份筛选：</span>
           <button onclick="setPaperYear(null)" class="ee-filter-btn ${!currentPaperYear?'active-orange':''}">全部年份</button>
           ${years.map(y=>`<button onclick="setPaperYear(${y})" class="ee-filter-btn ${currentPaperYear===y?'active-orange':''}">${y}</button>`).join('')}
-          ${(currentPaperYear||currentPaperCat!=='all'||searchKw)?`<button onclick="clearPaperFilter()" class="ee-filter-btn" style="border-color:#f5b7b1;color:#e74c3c;"><i class="fas fa-times"></i> 清除全部筛选</button>`:''}
+          ${(currentPaperYear||currentPaperCat!=='all'||currentPaperType!=='all'||searchKw)?`<button onclick="clearPaperFilter()" class="ee-filter-btn" style="border-color:#f5b7b1;color:#e74c3c;"><i class="fas fa-times"></i> 清除全部筛选</button>`:''}
         </div>
       </div>
 
-      ${showCommon?buildSection('公共基础','公共基础','#2980b9','<i class="fas fa-book"></i>',commonPapers.length,commonDone):''}
       ${showGp?buildSection('供配电','注册电气工程师（供配电）','#2e86c1','<i class="fas fa-plug"></i>',gpPapers,gpDone):''}
       ${showFs?buildSection('发输变电','注册电气工程师（发输变电）','#6c5ce7','<i class="fas fa-bolt"></i>',fsPapers,fsDone):''}
 
 
-      ${(!currentPaperYear||currentPaperYear===2026)&&currentPaperCat!=='公共基础'?`<div class="ee-panel mb-5"><h3 class="ee-panel-title">2026年待核验资料（不计入已收录）</h3><ul class="text-sm space-y-1">${VERIFIED_2026.missingPapers.filter(p=>currentPaperCat==='all'||p.category===currentPaperCat).filter(p=>!searchKw||['2026',p.category,p.type,p.time].some(v=>v.includes(searchKw))).map(p=>`<li>${p.category} · ${p.type} · ${p.time}：待核验</li>`).join('')}</ul></div>`:''}
-      ${(!showCommon&&!showGp&&!showFs)?'<div class="ee-panel" style="padding:48px;text-align:center;color:var(--ee-text-light);"><i class="far fa-folder-open" style="font-size:32px;margin-bottom:12px;"></i><div>暂无符合条件的真题</div></div>':''}
+      ${(!currentPaperYear||currentPaperYear===2026)?`<div class="ee-panel mb-5"><h3 class="ee-panel-title">2026年待核验资料（不计入已收录）</h3><ul class="text-sm space-y-1">${VERIFIED_2026.missingPapers.filter(p=>currentPaperCat==='all'||p.category===currentPaperCat).filter(p=>currentPaperType==='all'||p.type===currentPaperType).filter(p=>!searchKw||['2026',p.category,p.type,p.time].some(v=>v.includes(searchKw))).map(p=>`<li>${p.category} · ${p.type} · ${p.time}：待核验</li>`).join('')}</ul></div>`:''}
+      ${(!showGp&&!showFs)?'<div class="ee-panel" style="padding:48px;text-align:center;color:var(--ee-text-light);"><i class="far fa-folder-open" style="font-size:32px;margin-bottom:12px;"></i><div>暂无符合条件的真题</div></div>':''}
     </div>`;
 }
 function setPaperYear(y){currentPaperYear=y; renderPastPapers();}
 function setPaperCat(c){currentPaperCat=c; renderPastPapers();}
-function clearPaperFilter(){currentPaperYear=null; currentPaperCat='all'; searchKw=''; const s=document.getElementById('search'); if(s)s.value=''; renderPastPapers();}
+function setPaperType(t){currentPaperType=t;renderPastPapers();}
+function clearPaperFilter(){currentPaperYear=null; currentPaperCat='all'; currentPaperType='all'; searchKw=''; const s=document.getElementById('search'); if(s)s.value=''; renderPastPapers();}
 function paperCard(p){
   if(p.sourceType==='provider') return externalResourceCard(p,'paper');
   const catColor = p.category==='供配电'?'#2e86c1':'#6c5ce7';
@@ -1574,6 +1576,7 @@ function openPaperDetail(id){
     const found=y.papers.find(p=>p.id===id);
     if(found){paper=found; break;}
   }
+  if(!paper&&(myNotes['paper:'+id]||progressMap['paper:'+id])) paper=VERIFIED_2026.archivedFoundation.papers.find(x=>x.id===id);
   if(!paper) return;
   currentPaperId=id;
   if(paper.sourceType==='provider') return openExternalResourceDetail(paper,'paper');
@@ -1779,8 +1782,8 @@ function renderNotes(){
         `<div class="space-y-2">${filtered.map(([k,v])=>{
           const label=k.startsWith('chapter:')?'<i class="fas fa-book"></i> 章节':k.startsWith('live:')?'<i class="fas fa-video"></i> 课程':k.startsWith('paper:')?'<i class="fas fa-file-alt"></i> 真题':'<i class="fas fa-pencil-alt"></i> 笔记';
           const id=k.split(':')[1];
-          const resource=VERIFIED_2026.courses.concat(VERIFIED_2026.papers).find(r=>r.id===id);
-          const title=resource?resource.title:k.replace('chapter:','').replace('live:','').replace('paper:','');
+          const resource=VERIFIED_2026.courses.concat(VERIFIED_2026.papers,VERIFIED_2026.archivedFoundation.courses,VERIFIED_2026.archivedFoundation.papers).find(r=>r.id===id);
+          const title=resource?(resource.archived?'（基础考试历史笔记）':'')+resource.title:k.replace('chapter:','').replace('live:','').replace('paper:','');
           return `<div class="ee-note-card" onclick="jumpToNote('${k}')">
             <div class="flex items-center gap-2 mb-1">
               <span class="text-xs" style="color:var(--ee-accent-orange);">${label}</span>
@@ -1858,9 +1861,9 @@ function renderGuide(){
           <h3 class="ee-panel-title"><i class="fas fa-info-circle"></i> 一、考试介绍</h3>
           <div class="content-box">
             <p>注册电气工程师是从事电气专业工程设计及相关业务的专业技术人员必备的<b>执业资格证书</b>，是电气行业公认的<b>高含金量、高回报</b>硬核证书。</p>
-            <h4>考试分为两个阶段（固定规则：先基础后专业）</h4>
+            <h4>专业考试与报考前置条件</h4>
             <ul>
-              <li><b>基础考试</b>：闭卷选择题，公共基础+专业基础，一天考完，成绩<b>长期有效</b></li>
+              <li>一般须通过基础考试并满足专业工作年限等条件；符合官方免基础条件者除外。基础考试备考请使用 ${sourceLink(VERIFIED_2026.official.foundationProject,'EE-Exam-Basic 独立项目')}。</li>
               <li><b>专业考试</b>：开卷考试（可带规范手册），分专业知识+专业案例，两天考完</li>
             </ul>
             <h4>两个专业方向（自主选择）</h4>
@@ -1875,19 +1878,9 @@ function renderGuide(){
         <div class="ee-panel ee-border-orange">
           <h3 class="ee-panel-title"><i class="fas fa-user-check"></i> 二、报名条件</h3>
           <div class="content-box">
-            <h4>基础考试（门槛较低）</h4>
-            <ul>
-              <li>本专业（电气工程等）本科及以上：<b>直接报考</b></li>
-              <li>本专业/相近专业大专 + 1年电气工作经验</li>
-              <li>其他工科专业本科 + 1年电气工作经验</li>
-            </ul>
-            <h4>专业考试（需先通过基础 + 工作年限）</h4>
-            <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
-              <tr style="background:#f1f5f9"><th>学历</th><th>本专业</th><th>相近专业</th></tr>
-              <tr><td>本科及以上</td><td>累计工作 <b>满4年</b></td><td>累计工作 <b>满6年</b></td></tr>
-              <tr style="background:#f8fafc"><td>大专</td><td>累计工作 <b>满6年</b></td><td>累计工作 <b>满8年</b></td></tr>
-            </table>
-            <div class="tip">此表仅为简要参考，学历、专业、工作年限及其他报考条件请核对当年官方公告。</div>
+            <h4>专业考试（报考条件按官方公告核验）</h4>
+            <p>专业考试报考资格取决于学历、专业、累计专业工程设计工作年限及相关免试条件；不同学历层级的要求不同，不能仅以本科或大专概括。</p>
+            <p class="text-sm">${sourceLink(VERIFIED_2026.official.pqrc,'住建部执业资格注册中心：报考条件与专业对照')} · ${sourceLink(VERIFIED_2026.official.notice,'2026 年考务简章')}</p>
           </div>
         </div>
 
@@ -1895,13 +1888,6 @@ function renderGuide(){
         <div class="ee-panel ee-border-green">
           <h3 class="ee-panel-title"><i class="fas fa-chart-bar"></i> 三、考试科目与分值</h3>
           <div class="content-box">
-            <h4>基础考试（一天 · 闭卷）</h4>
-            <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
-              <tr style="background:#f1f5f9"><th>时段</th><th>科目</th><th>题型</th><th>分值/题量</th></tr>
-              <tr><td>上午 8:00-12:00</td><td>公共基础</td><td>单选</td><td>120题/120分</td></tr>
-              <tr style="background:#f8fafc"><td>下午 14:00-18:00</td><td>专业基础</td><td>单选</td><td>60题/120分</td></tr>
-              <tr><td colspan="2">合计</td><td>-</td><td>240分，往年合格参考132分</td></tr>
-            </table>
             <h4>专业考试（两天 · 开卷）</h4>
             <table style="font-size:12px;width:100%;margin:.5rem 0;border-collapse:collapse;">
               <tr style="background:#f1f5f9"><th>日期</th><th>时段</th><th>科目</th><th>分值/说明</th></tr>
@@ -1920,11 +1906,11 @@ function renderGuide(){
           <div class="content-box">
             <ul>
               <li><b>报名时间</b>：请以当地人事考试机构当年公告为准</li>
-              <li><b>2026考试时间</b>：10月31日（基础、专业知识）及11月1日（专业案例）；已结束。</li>
+              <li><b>2026专业考试时间</b>：10月31日（专业知识上、下）及11月1日（专业案例上、下）；已结束。</li>
               <li><b>成绩查询</b>：${escapeHtml(VERIFIED_2026.scoreStatus)}</li>
               <li><b>证书领取</b>：以当地考试机构后续公告为准。</li>
             </ul>
-            <h4>2026年考试场次（已结束）</h4>
+            <h4>2026年专业考试四场（已结束）</h4>
             <div style="overflow-x:auto;"><table style="font-size:12px;width:100%;border-collapse:collapse;"><tr><th>日期</th><th>时间</th><th>科目</th><th>方式</th></tr>${VERIFIED_2026.schedule.map(v=>`<tr><td>${v.date}</td><td>${v.time}</td><td>${v.subject}</td><td>${v.mode}</td></tr>`).join('')}</table></div>
             <p class="text-xs">${sourceLink(VERIFIED_2026.official.notice,'官方考务简章')} · ${sourceLink(VERIFIED_2026.official.scores,'成绩查询入口')}</p>
             <h4>官方入口</h4>
@@ -1945,17 +1931,17 @@ function renderGuide(){
 function renderPlan(){
   const app=document.getElementById('app');
   const phases=[
-    {name:'第一阶段 · 基础夯实期',duration:'第1~2个月',icon:'fa-seedling',color:'#27ae60',
-      goals:['梳理供配电/发输变电考试大纲，建立完整知识框架','通读核心章节教材，理解基本概念、公式定理、规范原理','每学完一章，立刻做对应章节基础题巩固','不用钻难题、偏题，重点扫清知识盲区'],
-      focus:['电路分析基础（基尔霍夫、戴维南）','电机学等效电路','电力系统潮流/短路计算','各章节安全/接地/防雷核心条文'],
+    {name:'第一阶段 · 专业知识与规范梳理',duration:'第1~2个月',icon:'fa-seedling',color:'#27ae60',
+      goals:['梳理供配电/发输变电考试大纲，建立完整知识框架','通读核心章节教材，理解基本概念、公式定理、规范原理','每学完一章，立刻做对应专业知识题巩固','不用钻难题、偏题，重点扫清知识盲区'],
+      focus:['供配电：负荷分级、供配电系统与低压配电','发输变电：电气主接线、设备选择与输电线路','两方向：短路计算、导体电缆与保护','安全、接地、防雷及规范索引'],
       daily:'每天2小时：1.5小时看课程/教材 + 30分钟章节练习'},
     {name:'第二阶段 · 专项突破期',duration:'第3~5个月',icon:'fa-rocket',color:'#2980b9',
       goals:['重点攻克高频考点和案例计算题','吃透近10年真题，摸清出题套路','整理错题本，反复复盘薄弱板块','规范条文速记+熟练翻找定位'],
       focus:['负荷计算+短路电流+无功补偿（供配电高频计算题）','主接线+导体选择+过电压+接地（发输变电高频）','继电保护整定计算、照明利用系数法、经济电流密度','规范条文标注标签+索引整理'],
       daily:'每天2~3小时：1小时专题课程 + 1.5小时真题/专项刷题 + 30分钟错题复盘'},
     {name:'第三阶段 · 冲刺模考期',duration:'最后1个月',icon:'fa-flag-checkered',color:'#e74c3c',
-      goals:['全真模拟考试环境，适应考场节奏','查漏补缺，回归基础和错题','管理做题时间，提升答题速度','调整心态和作息，保持最佳状态'],
-      focus:['每周至少2套完整真题模考（严格限时）','上午知识题：控制1.5分钟/题，留出检查时间','下午案例题：先选擅长章节，每题约15-20分钟','规范翻找速度训练，高频规范做到30秒内定位'],
+      goals:['全真模拟考试环境，适应考场节奏','查漏补缺，回归专业规范和错题','管理做题时间，提升答题速度','调整心态和作息，保持最佳状态'],
+      focus:['每周至少2套完整真题模考（严格限时）','第一天专业知识上、下各3小时：合理分配答题时间','第二天专业案例上、下各3小时：按考试要求作答并写明依据','规范翻找速度训练，高频规范做到30秒内定位'],
       daily:'每天3小时：上午/下午各一套模考或部分模考 + 错题复盘 + 薄弱章节回顾'},
   ];
   app.innerHTML=`
@@ -2037,7 +2023,7 @@ function renderPlan(){
 var SHARES_KEY='ee-shares';
 var FEATURED_SHARES=[
   {id:'f1',author:'张工学霸',title:'供配电一次通关经验分享',content:'我是2024年通过的供配电专业考试，分享一下我的备考经验：\n\n1. 复习时间：建议至少提前6个月开始准备，每天保证3-4小时学习时间。\n\n2. 资料选择：以《注册电气工程师执业资格考试专业考试复习教程》为主线，配合张工教育的精讲班视频。\n\n3. 重点章节：安全（必考大题）、供配电系统（负荷计算+短路计算）、低压配电（导体选择+开关选择）、防雷接地（历年必考）。\n\n4. 做题策略：先做近5年真题摸清出题规律，再回去针对性复习薄弱环节。考试时先做有把握的题，不会的先跳过。\n\n5. 规范熟悉：考试时可以带规范，一定要提前在规范上做好标注和索引，节省翻找时间。\n\n祝大家都能一次通过！',createdAt:'2024-12-15T10:30:00',featured:true},
-  {id:'f2',author:'发输变电小王',title:'发输变电专业考试通关心得',content:'背景：工科电气专业毕业8年，从事电力设计工作，2024年通过发输变电专业考试。\n\n1. 工作经验帮助很大，很多知识点在实际项目中有接触，理解起来比较快。\n\n2. 复习方法：先看一遍精讲班视频建立整体框架，然后按章节做习题巩固，最后做历年真题模拟考试环境。\n\n3. 发输变电重点：主变压器选择、电气主接线、导体和电器选择、高压配电装置、过电压保护及绝缘配合、接地这些是必考大题方向。\n\n4. 考试技巧：下午案例题一定要仔细审题，很多陷阱在题目条件中，比如海拔修正、温度修正等。\n\n5. 时间管理：上午知识题控制好节奏，下午案例题每题大约15-20分钟，做不出来的果断放弃。',createdAt:'2024-11-20T14:15:00',featured:true},
+  {id:'f2',author:'发输变电小王',title:'发输变电专业考试通关心得',content:'背景：工科电气专业毕业8年，从事电力设计工作，2024年通过发输变电专业考试。\n\n1. 工作经验帮助很大，很多知识点在实际项目中有接触，理解起来比较快。\n\n2. 复习方法：先看一遍精讲班视频建立整体框架，然后按章节做习题巩固，最后做历年真题模拟考试环境。\n\n3. 发输变电重点：主变压器选择、电气主接线、导体和电器选择、高压配电装置、过电压保护及绝缘配合、接地这些是必考大题方向。\n\n4. 考试技巧：下午案例题一定要仔细审题，很多陷阱在题目条件中，比如海拔修正、温度修正等。\n\n5. 时间管理：第一天专业知识、第二天专业案例分别控制好节奏，做不出来的果断放弃。',createdAt:'2024-11-20T14:15:00',featured:true},
   {id:'f3',author:'二次过考老李',title:'二战上岸的经验教训',content:'第一次考试差2分没过，复盘原因主要是：\n\n1. 没有充分做真题，只做了3年真题就上考场了。\n2. 对规范不够熟悉，考场上翻规范太慢。\n3. 计算题速度不够，最后一道大题没来得及做。\n\n第二年调整策略：\n1. 把近10年真题全部做了一遍，每道题都理解出题意图。\n2. 提前2个月开始整理规范索引，在每本规范上贴了标签。\n3. 每周做一次模拟考试，严格限时4小时。\n4. 重点攻克计算题，总结了各类计算模板。\n\n最终以高出合格线8分的成绩通过。教训就是：真题一定要多做，规范一定要熟！',createdAt:'2025-01-05T09:00:00',featured:true},
   {id:'f4',author:'珞研学员小陈',title:'零基础跨考供配电经验',content:'本人非电气专业，跨考供配电，备考9个月一次通过。分享给同样跨专业的考友：\n\n1. 基础薄弱的，强烈建议报班跟学。我报了珞研的全科班，跟着老师的节奏走比自己看书效率高很多。\n\n2. 前期（1-3月）：先过一遍基础概念，不要急着做题，先把供配电系统整体搞明白。\n\n3. 中期（4-6月）：看精讲班视频+做章节习题，每个章节学完就做对应练习。\n\n4. 后期（7-9月）：集中做真题+模拟考，每周至少做一套完整试卷。\n\n5. 跨专业最大的困难是规范不熟悉，建议把常用的30多本规范按考试频率排序，优先熟悉高频规范。\n\n6. 心态调整：跨专业确实会更辛苦，但只要坚持下来，通过的概率还是很大的。加油！',createdAt:'2025-02-10T16:45:00',featured:true}
 ];
