@@ -1,6 +1,6 @@
 # 静态部署
 
-网站由仓库根目录的 `index.html` 和 `auth.js` 构成，无需构建、Node.js、数据库或应用服务器。Tailwind CSS、Font Awesome、B 站视频和外部资料需要网络连接。
+网站由仓库根目录的 `index.html`、`resources-2026.js` 和 `auth.js` 构成，无需构建、Node.js、数据库或应用服务器。Tailwind CSS、Font Awesome、B 站视频和外部资料需要网络连接。
 
 ## Render
 
@@ -10,7 +10,7 @@ Blueprint 只定义服务配置；首次创建服务仍需要在 Render 控制�
 
 ## 其他静态托管
 
-将仓库根目录作为发布目录，构建命令留空。也可以只上传 `index.html` 和 `auth.js` 到同一目录。适用于 Netlify、Cloudflare Pages、对象存储或普通静态文件服务器。
+将仓库根目录作为发布目录，构建命令留空。也可以只上传 `index.html`、`resources-2026.js` 和 `auth.js` 到同一目录。适用于 Netlify、Cloudflare Pages、对象存储或普通静态文件服务器。
 
 ## 本地预览
 
